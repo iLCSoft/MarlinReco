@@ -11,6 +11,8 @@
 
 #include "BohdanUtils.h"
 
+#include <fstream>
+
 class BohdanAna : public marlin::Processor, EventDisplayer {
   friend class EventDisplayer;
 

@@ -1,3 +1,8 @@
+# v01-38-04
+
+* 2026-11-30 Juan Miguel Carceller ([PR#168](https://github.com/ilcsoft/marlinreco/pull/168))
+  - Add missing `#include <fstream>` in `BohdanAna.h`, needed for `std::ofstream`. It was previously included transitively through ROOT, which no longer happens with ROOT 6.42.0.
+
 # v01-38-03
 
 * 2026-11-08 Ulrich Einhaus ([PR#162](https://github.com/iLCSoft/MarlinReco/pull/162))

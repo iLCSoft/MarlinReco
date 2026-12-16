@@ -8,17 +8,18 @@ namespace cpid {
 
 InputAlgorithm_TOF2026 anInputAlgorithm_TOF2026;
 
-InputAlgorithm_TOF2026::InputAlgorithm_TOF2026() : InputAlgorithm("TOF2026") { _description = "Returns TOF mass of PFO"; }
+InputAlgorithm_TOF2026::InputAlgorithm_TOF2026() : InputAlgorithm("TOF2026") {
+  _description = "Returns TOF mass of PFO";
+}
 
 std::vector<std::string> InputAlgorithm_TOF2026::init(const std::vector<float>& inparF,
-                                                     const std::vector<std::string>& inparS) {
+                                                      const std::vector<std::string>& inparS) {
   print_init(inparF, inparS);
 
   if (inparS.size() > 0) {
     _TrLAlgoName = inparS[0];
     _TOFAlgoName = inparS[1];
-  }
-  else {
+  } else {
     sloE << _algoName << ": too few (<1) string parameters! TOFAlgoName not specified in TOF::init." << std::endl;
     throw std::runtime_error("parameters error");
   }
@@ -27,11 +28,11 @@ std::vector<std::string> InputAlgorithm_TOF2026::init(const std::vector<float>& 
   else
     _ParameterNames.push_back("trackLengthToEcal");
   if (inparS.size() > 3)
-      _ParameterNames.push_back(inparS[3]);
+    _ParameterNames.push_back(inparS[3]);
   else
     _ParameterNames.push_back("momentumHMToEcal");
   if (inparS.size() > 4)
-      _ParameterNames.push_back(inparS[4]);
+    _ParameterNames.push_back(inparS[4]);
   else
     _ParameterNames.push_back("timeOfFlight");
 
@@ -40,7 +41,7 @@ std::vector<std::string> InputAlgorithm_TOF2026::init(const std::vector<float>& 
 }
 
 std::vector<std::pair<float, float>> InputAlgorithm_TOF2026::extractObservables(ReconstructedParticleImpl* pfo,
-                                                                               LCCollection* col_pfo, int) {
+                                                                                LCCollection* col_pfo, int) {
 
   // sloM << " IA_TOF::exObs called " << std::endl;
 

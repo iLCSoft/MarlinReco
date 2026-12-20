@@ -8,9 +8,7 @@ namespace cpid {
 
 InputAlgorithm_TOF anInputAlgorithm_TOF;
 
-InputAlgorithm_TOF::InputAlgorithm_TOF() : InputAlgorithm("TOF") {
-  _description = "Returns squared TOF mass of PFO";
-}
+InputAlgorithm_TOF::InputAlgorithm_TOF() : InputAlgorithm("TOF") { _description = "Returns squared TOF mass of PFO"; }
 
 std::vector<std::string> InputAlgorithm_TOF::init(const std::vector<float>& inparF,
                                                   const std::vector<std::string>& inparS) {

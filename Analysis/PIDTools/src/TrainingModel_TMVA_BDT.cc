@@ -1,8 +1,6 @@
 #include <ModelMgr.h>
 #include <TrainingModel_TMVA_BDT.h>
-// #include <InputAlgorithm_dEdx.hh>
 
-// #include <filesystem>
 #include <TCut.h>
 #include <TFile.h>
 #include <TMVA/Factory.h>
@@ -14,7 +12,7 @@ namespace cpid {
 TrainingModel_TMVA_BDT aTrainingModel_TMVA_BDT;
 
 TrainingModel_TMVA_BDT::TrainingModel_TMVA_BDT() : TrainingModel("TMVA_BDT") {
-  _description = "Runs Root TMVA BDT training";
+  _description = "Runs Root TMVA BDT (single signal vs. background)";
 }
 
 std::vector<std::string> TrainingModel_TMVA_BDT::initTraining(TrainingModelInterface& tmi) {

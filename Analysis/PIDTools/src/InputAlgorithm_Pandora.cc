@@ -8,7 +8,7 @@ namespace cpid {
 InputAlgorithm_Pandora anInputAlgorithm_Pandora;
 
 InputAlgorithm_Pandora::InputAlgorithm_Pandora() : InputAlgorithm("Pandora") {
-  _description = "Returns dE/dx value of PFO track";
+  _description = "Returns Pandora type of PFO";
 }
 
 std::vector<std::string> InputAlgorithm_Pandora::init(const std::vector<float>& inparF,

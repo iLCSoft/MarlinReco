@@ -1,6 +1,5 @@
 #include <ModelMgr.h>
 #include <TrainingModel.h>
-// #include <InputAlgorithm_dEdx.hh>
 
 #include <lcio.h>
 

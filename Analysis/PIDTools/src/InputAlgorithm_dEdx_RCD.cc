@@ -59,7 +59,7 @@ std::vector<std::pair<float, float>> InputAlgorithm_dEdx_RCD::extractObservables
       double trueBB = BB_curve(mass[p], momabs, _RC_parameters[p]);
       double diff = trueBB - dEdx.first;
       dEdx.first = trueBB - _scaling * diff;
-      // sloM << p << " " << _scaling << " " << trueBB << " " << dEdx.first << std::endl;
+      sloD << p << " " << _scaling << " " << trueBB << " " << dEdx.first << std::endl;
     }
 
     if (dEdx.first > 0 && dEdx.second > 0)

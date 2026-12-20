@@ -1,8 +1,6 @@
 #include <ModelMgr.h>
 #include <TrainingModel_TMVA_BDT_MC.h>
-// #include <InputAlgorithm_dEdx.hh>
 
-// #include <filesystem>
 #include <TCut.h>
 #include <TFile.h>
 #include <TMVA/Factory.h>
@@ -14,7 +12,7 @@ namespace cpid {
 TrainingModel_TMVA_BDT_MC aTrainingModel_TMVA_BDT_MC;
 
 TrainingModel_TMVA_BDT_MC::TrainingModel_TMVA_BDT_MC() : TrainingModel("TMVA_BDT_MC") {
-  _description = "Runs Root TMVA Multiclass BDT training";
+  _description = "Runs Root TMVA Multiclass BDT (multiple signal classes, optional background)";
 }
 
 std::vector<std::string> TrainingModel_TMVA_BDT_MC::initTraining(TrainingModelInterface& tmi) {

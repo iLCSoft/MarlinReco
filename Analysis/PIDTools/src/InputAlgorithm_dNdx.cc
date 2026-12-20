@@ -14,7 +14,7 @@ namespace cpid {
 InputAlgorithm_dNdx anInputAlgorithm_dNdx;
 
 InputAlgorithm_dNdx::InputAlgorithm_dNdx() : InputAlgorithm("dNdx") {
-  _description = "Returns dE/dx value of PFO track";
+  _description = "Returns Delphes-based dN/dx value of PFO track in a simplified gaseous tracker";
 }
 
 std::vector<std::string> InputAlgorithm_dNdx::init(const std::vector<float>& inparF,

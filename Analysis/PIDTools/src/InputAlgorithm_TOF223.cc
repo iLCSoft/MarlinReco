@@ -28,25 +28,20 @@ std::vector<std::string> InputAlgorithm_TOF223::init(const std::vector<float>& i
 std::vector<std::pair<float, float>> InputAlgorithm_TOF223::extractObservables(ReconstructedParticleImpl* pfo,
                                                                                LCCollection* col_pfo, int) {
 
-  // sloM << " IA_TOF::exObs called " << std::endl;
+  sloD << " IA_TOF223::exObs called " << std::endl;
 
   std::vector<std::pair<float, float>> obsValues;
 
   PIDHandler PIDHan(col_pfo);
-  // sloM << " IA_TOF::exObs - PID handled " << std::endl;
-
+  
   int TOFAlgoID = PIDHan.getAlgorithmID(_TOFAlgoName);
-  // sloM << " IA_TOF::exObs - TOF Algo ID read" << std::endl;
+  
   int TOFParaID_time = PIDHan.getParameterIndex(TOFAlgoID, "timeOfFlight");
   int TOFParaID_length = PIDHan.getParameterIndex(TOFAlgoID, "trackLength");
   int TOFParaID_mom = PIDHan.getParameterIndex(TOFAlgoID, "momentumHM");
-  // sloM << " IA_TOF::exObs - TOF IDs set " << std::endl;
-
-  // ReconstructedParticleImpl* mypfo = dynamic_cast<ReconstructedParticleImpl*>(pfo);
-
+  
   const ParticleID& TOFPID = PIDHan.getParticleID(pfo, TOFAlgoID);
   const FloatVec& TOFParams = TOFPID.getParameters();
-  // sloM << " IA_TOF::exObs - PID read " << std::endl;
 
   if (int(TOFParams.size()) > TOFParaID_length) {
     float TOFlength = TOFParams[TOFParaID_length];
@@ -59,7 +54,7 @@ std::vector<std::pair<float, float>> InputAlgorithm_TOF223::extractObservables(R
   } else
     obsValues.push_back(std::pair<float, float>{-1, -1});
 
-  // sloM << " IA_TOF::exObs obsValues: " << obsValues[0].first << " " << obsValues[0].second << std::endl;
+  sloD << " IA_TOF223::exObs obsValues: " << obsValues[0].first << " " << obsValues[0].second << std::endl;
 
   return obsValues;
 }

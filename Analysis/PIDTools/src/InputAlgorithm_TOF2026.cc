@@ -9,7 +9,7 @@ namespace cpid {
 InputAlgorithm_TOF2026 anInputAlgorithm_TOF2026;
 
 InputAlgorithm_TOF2026::InputAlgorithm_TOF2026() : InputAlgorithm("TOF2026") {
-  _description = "Returns TOF mass of PFO";
+  _description = "Returns squared TOF mass of PFO";
 }
 
 std::vector<std::string> InputAlgorithm_TOF2026::init(const std::vector<float>& inparF,
@@ -43,28 +43,23 @@ std::vector<std::string> InputAlgorithm_TOF2026::init(const std::vector<float>& 
 std::vector<std::pair<float, float>> InputAlgorithm_TOF2026::extractObservables(ReconstructedParticleImpl* pfo,
                                                                                 LCCollection* col_pfo, int) {
 
-  // sloM << " IA_TOF::exObs called " << std::endl;
+  sloD << " IA_TOF2026::exObs called " << std::endl;
 
   std::vector<std::pair<float, float>> obsValues;
 
   PIDHandler PIDHan(col_pfo);
-  // sloM << " IA_TOF::exObs - PID handled " << std::endl;
 
   int TrLAlgoID = PIDHan.getAlgorithmID(_TrLAlgoName);
   int TOFAlgoID = PIDHan.getAlgorithmID(_TOFAlgoName);
-  // sloM << " IA_TOF::exObs - TOF Algo ID read" << std::endl;
+
   int TrLParaID_length = PIDHan.getParameterIndex(TrLAlgoID, _ParameterNames[0]);
   int TrLParaID_mom = PIDHan.getParameterIndex(TrLAlgoID, _ParameterNames[1]);
   int TOFParaID_time = PIDHan.getParameterIndex(TOFAlgoID, _ParameterNames[2]);
-  // sloM << " IA_TOF::exObs - TOF IDs set " << std::endl;
-
-  // ReconstructedParticleImpl* mypfo = dynamic_cast<ReconstructedParticleImpl*>(pfo);
 
   const ParticleID& TrLPID = PIDHan.getParticleID(pfo, TrLAlgoID);
   const FloatVec& TrLParams = TrLPID.getParameters();
   const ParticleID& TOFPID = PIDHan.getParticleID(pfo, TOFAlgoID);
   const FloatVec& TOFParams = TOFPID.getParameters();
-  // sloM << " IA_TOF::exObs - PID read " << std::endl;
 
   if (int(TrLParams.size()) > std::max(TrLParaID_length, TrLParaID_mom) && int(TOFParams.size()) > TOFParaID_time) {
     float TrackLength = TrLParams[TrLParaID_length];
@@ -77,7 +72,7 @@ std::vector<std::pair<float, float>> InputAlgorithm_TOF2026::extractObservables(
   } else
     obsValues.push_back(std::pair<float, float>{-1, -1});
 
-  // sloM << " IA_TOF::exObs obsValues: " << obsValues[0].first << " " << obsValues[0].second << std::endl;
+  sloD << " IA_TOF2026::exObs obsValues: " << obsValues[0].first << " " << obsValues[0].second << std::endl;
 
   return obsValues;
 }

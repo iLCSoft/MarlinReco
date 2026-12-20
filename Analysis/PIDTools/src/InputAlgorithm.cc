@@ -1,7 +1,5 @@
 #include <AlgorithmMgr.h>
 #include <InputAlgorithm.h>
-// #include <InputAlgorithm_dEdx.hh>
-
 #include <lcio.h>
 
 namespace cpid {
@@ -22,11 +20,8 @@ std::vector<std::string> InputAlgorithm::init(const std::vector<float>&, const s
 std::vector<std::pair<float, float>> InputAlgorithm::extractObservables(ReconstructedParticleImpl*, LCCollection*,
                                                                         int) {
   std::vector<std::pair<float, float>> obsValues{};
-  std::cout << " IA::exObs called " << std::endl;
+  sloD << " IA::exObs called " << std::endl;
 
-  // if (_algoName == "dEdx") obsValues = cpid::extract_dEdx(pfo);
-
-  std::cout << " IA::exObs returning... " << std::endl;
   return obsValues;
 }
 

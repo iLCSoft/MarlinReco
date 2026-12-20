@@ -8,7 +8,9 @@ namespace cpid {
 
 InputAlgorithm_TOF anInputAlgorithm_TOF;
 
-InputAlgorithm_TOF::InputAlgorithm_TOF() : InputAlgorithm("TOF") { _description = "Returns TOF beta of PFO"; }
+InputAlgorithm_TOF::InputAlgorithm_TOF() : InputAlgorithm("TOF") {
+  _description = "Returns squared TOF mass of PFO";
+}
 
 std::vector<std::string> InputAlgorithm_TOF::init(const std::vector<float>& inparF,
                                                   const std::vector<std::string>& inparS) {
@@ -21,7 +23,6 @@ std::vector<std::string> InputAlgorithm_TOF::init(const std::vector<float>& inpa
     throw std::runtime_error("parameters error");
   }
 
-  // std::vector<std::string> obsNames{"beta"};
   std::vector<std::string> obsNames{"mass2"};
   return obsNames;
 }
@@ -48,8 +49,6 @@ std::vector<std::pair<float, float>> InputAlgorithm_TOF::extractObservables(Reco
     float TOFmass2 =
         (isnan(TOFbeta_ch) || isinf(TOFbeta_ch)) ? 0 : momabs * momabs / TOFbeta_ch / TOFbeta_ch - momabs * momabs;
     obsValues.push_back(std::pair<float, float>{TOFmass2, 0});
-    // if (isnan(TOFbeta_ch) || isinf(TOFbeta_ch)) TOFbeta_ch = -1;
-    // obsValues.push_back(std::pair<float,float>{TOFbeta_ch, 0});
   } else
     obsValues.push_back(std::pair<float, float>{-1, -1});
 

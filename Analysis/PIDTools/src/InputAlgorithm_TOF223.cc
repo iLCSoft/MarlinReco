@@ -33,13 +33,13 @@ std::vector<std::pair<float, float>> InputAlgorithm_TOF223::extractObservables(R
   std::vector<std::pair<float, float>> obsValues;
 
   PIDHandler PIDHan(col_pfo);
-  
+
   int TOFAlgoID = PIDHan.getAlgorithmID(_TOFAlgoName);
-  
+
   int TOFParaID_time = PIDHan.getParameterIndex(TOFAlgoID, "timeOfFlight");
   int TOFParaID_length = PIDHan.getParameterIndex(TOFAlgoID, "trackLength");
   int TOFParaID_mom = PIDHan.getParameterIndex(TOFAlgoID, "momentumHM");
-  
+
   const ParticleID& TOFPID = PIDHan.getParticleID(pfo, TOFAlgoID);
   const FloatVec& TOFParams = TOFPID.getParameters();
 

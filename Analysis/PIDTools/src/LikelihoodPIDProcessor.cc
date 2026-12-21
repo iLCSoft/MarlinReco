@@ -424,10 +424,12 @@ void LikelihoodPIDProcessor::createParticleIDClass(int parttype, ReconstructedPa
 
   // set pid results
   // set each hadron type
-  if (pidh.getAlgorithmName(algoID).find("dEdxPID") != std::string::npos ||
-      pidh.getAlgorithmName(algoID).find("LikelihoodPID") != std::string::npos)
+  if (parttype < 0) { // no identification, e.g. LowMomMuID outside of its momentum range
+    pidh.setParticleID(part, 0, 0, 0.0, algoID, likelihoodProb);
+  } else if (pidh.getAlgorithmName(algoID).find("dEdxPID") != std::string::npos ||
+             pidh.getAlgorithmName(algoID).find("LikelihoodPID") != std::string::npos) {
     pidh.setParticleID(part, 0, _pdgTable[parttype], (float)likelihood[parttype], algoID, likelihoodProb);
-  else { // ignore each hadron type
+  } else { // ignore each hadron type
     int tmppart = parttype;
     parttype = std::min(2, parttype);
     if (parttype == 2)

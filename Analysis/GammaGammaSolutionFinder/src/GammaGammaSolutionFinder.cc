@@ -517,10 +517,10 @@ void GammaGammaSolutionFinder::FindGammaGammaSolutions(LCCollectionVec* recparco
   // version, but has the advantage that it will return "false" if the
   // matching returned is not actually a maximum cardinality matching
   // in the graph.
-  bool success [[maybe_unused]] = checked_edmonds_maximum_cardinality_matching(g, &mate[0]);
+  bool success [[maybe_unused]] = checked_edmonds_maximum_cardinality_matching(g, mate.data());
   assert(success);
   if (_printing > 6)
-    std::cout << std::endl << "Found a matching of size " << matching_size(g, &mate[0]) << std::endl;
+    std::cout << std::endl << "Found a matching of size " << matching_size(g, mate.data()) << std::endl;
   if (_printing > 6)
     std::cout << "The matching is:" << std::endl;
   graph_traits<my_graph>::vertex_iterator vi, vi_end;
@@ -534,7 +534,7 @@ void GammaGammaSolutionFinder::FindGammaGammaSolutions(LCCollectionVec* recparco
 
   int n = nfirst_vertices; // n: Number of edges to choose from.
   int nmatch = 0;
-  const unsigned int rmax = matching_size(g, &mate[0]);
+  const unsigned int rmax = matching_size(g, mate.data());
   if (_printing > 2)
     std::cout << "Setting rmax to " << rmax << std::endl;
 

@@ -13,6 +13,7 @@
 using std::cout;
 using std::endl;
 
+#include <algorithm>
 #include <cassert>
 #include <math.h>
 
@@ -205,7 +206,8 @@ void BruteForceEcalGapFiller::addIntraModuleGapHits(LCCollectionVec* newcol) {
   const float verySmallDist = 0.01; // don't consider differences below this distance to be a gap
   const float slop = 0.01;          // flexibility, as ratio
 
-  for (int il = 0; il < MAXLAYER; il++) {
+  const int nLayers = std::min<int>(MAXLAYER, _caloGeomData->layers.size());
+  for (int il = 0; il < nLayers; il++) {
 
     // we have to get the cell sizes here
     float cellsizeA, cellsizeB;
@@ -302,7 +304,8 @@ void BruteForceEcalGapFiller::addInterModuleGapHits(LCCollectionVec* newcol) {
   const float verySmallDist = 0.01; // don't consider differences below this distance to be a gap
   //  const float expectedGap = 12.3; // expected gap between cell centres across module boundary (mm)
 
-  for (int il = 0; il < MAXLAYER; il++) {
+  const int nLayers = std::min<int>(MAXLAYER, _caloGeomData->layers.size());
+  for (int il = 0; il < nLayers; il++) {
 
     // we have to get the cell sizes here
     float cellsizeA, cellsizeB;
